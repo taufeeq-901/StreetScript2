@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  --color-wall: #f7f3eb;
+  --color-wall-deep: #ede6d8;
+  --color-board: #ffffff;
+  --color-ink: #1a1918;
+  --color-ink-muted: #57524a;
+  --color-border-stone: #d8cfc0;
+  --color-terracotta: #c84b31;
+  --color-terracotta-dark: #a63b24;
+  --color-teal: #1b6b63;
+  --color-teal-dark: #14524c;
+  --color-ochre: #c88a1e;
+  --color-slate-sign: #2f4245;
+
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-telugu: "Noto Sans Telugu", "Plus Jakarta Sans", sans-serif;
+  --font-devanagari: "Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #f7f3eb;
+    color: #1a1918;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #f7f3eb;
+    color: #1a1918;
+  }
+}
+
+.font-telugu {
+  font-family: "Noto Sans Telugu", "Plus Jakarta Sans", sans-serif;
+}
+
+.font-devanagari {
+  font-family: "Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif;
+}
+
+/* Corrugated steel shutter texture matching painted Hyderabad storefronts */
+.shutter-slats {
+  background-color: #dcd5c7;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    #e5dfd2 0px,
+    #e5dfd2 10px,
+    #cbc2b2 10px,
+    #cbc2b2 13px,
+    #d6cec0 13px,
+    #d6cec0 16px
+  );
+}
+
+/* Crisp physical shutter-open animation (compositor-only transform) */
+@keyframes shutterRollUp {
+  0% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(-100%);
+  }
+}
+
+.animate-shutter-open {
+  animation: shutterRollUp 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Subtle painted settle for card content entering view */
+@keyframes boardReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-board-reveal {
+  animation: boardReveal 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle hand-painted tin sign corner rivet dots are drawn cleanly in CSS borders, never glowing shadows */
+.tin-board-shadow {
+  box-shadow: 0 2px 0 #d8cfc0;
+}
+
+.tin-board-shadow-strong {
+  box-shadow: 0 3px 0 #1a1918;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-shutter-open,
+  .animate-board-reveal {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .animate-shutter-open {
+    display: none !important;
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Streetscript",
+  "description": "Learn to read Telugu street signs through Hindi or English using deterministic script rules.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
